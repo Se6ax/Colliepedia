@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wiki Moderna</title>
+<title>🐾 Colliepedia</title>
 <style>
   * {
     margin: 0;
@@ -13,15 +13,22 @@
   }
 
   :root {
-    --bg: #0a0a0f;
-    --surface: #16161f;
-    --surface-2: #1e1e2a;
-    --border: #2a2a3a;
-    --text: #f5f5f7;
-    --text-dim: #9a9aae;
-    --accent: #6366f1;
-    --accent-2: #8b5cf6;
-    --accent-glow: rgba(99, 102, 241, 0.4);
+    --bg: #f7f5f0;
+    --bg-2: #ede9e0;
+    --surface: #ffffff;
+    --surface-2: #faf8f3;
+    --border: #d9d2c4;
+    --border-dark: #1a1a1a;
+    --text: #1a1a1a;
+    --text-dim: #6b6560;
+    --white: #ffffff;
+    --black: #1a1a1a;
+    --brown: #8b6f47;
+    --brown-light: #c9a876;
+    --brown-dark: #5c4530;
+    --paw-accent: #1a1a1a;
+    --shadow: rgba(26, 26, 26, 0.1);
+    --shadow-strong: rgba(26, 26, 26, 0.2);
   }
 
   body {
@@ -29,27 +36,39 @@
     color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
+    position: relative;
   }
 
-  /* Fondo animado */
+  /* Patrón de pelaje / manchas de collie */
   body::before {
     content: '';
     position: fixed;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: 
-      radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
-      radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.12) 0%, transparent 40%);
-    animation: floatBg 20s ease-in-out infinite;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 15% 20%, rgba(26, 26, 26, 0.04) 0%, transparent 25%),
+      radial-gradient(circle at 85% 15%, rgba(139, 111, 71, 0.05) 0%, transparent 30%),
+      radial-gradient(circle at 75% 80%, rgba(26, 26, 26, 0.04) 0%, transparent 28%),
+      radial-gradient(circle at 10% 85%, rgba(201, 168, 118, 0.06) 0%, transparent 25%);
     z-index: -1;
     pointer-events: none;
   }
 
-  @keyframes floatBg {
-    0%, 100% { transform: translate(0, 0) rotate(0deg); }
-    50% { transform: translate(-30px, -30px) rotate(3deg); }
+  /* Huellas flotantes decorativas */
+  .paw-float {
+    position: fixed;
+    font-size: 3rem;
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: -1;
+    animation: floatPaw 15s ease-in-out infinite;
+  }
+  .paw-float:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+  .paw-float:nth-child(2) { top: 70%; right: 8%; animation-delay: -5s; font-size: 4rem; }
+  .paw-float:nth-child(3) { top: 40%; left: 90%; animation-delay: -10s; font-size: 2.5rem; }
+
+  @keyframes floatPaw {
+    0%, 100% { transform: translateY(0) rotate(-15deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
   }
 
   /* Header */
@@ -59,9 +78,30 @@
     z-index: 100;
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    background: rgba(10, 10, 15, 0.7);
-    border-bottom: 1px solid var(--border);
+    background: rgba(247, 245, 240, 0.85);
+    border-bottom: 3px solid var(--black);
     padding: 16px 24px;
+    position: relative;
+  }
+
+  /* Efecto pelaje en el borde inferior del header */
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--black) 0px,
+      var(--black) 4px,
+      var(--brown) 4px,
+      var(--brown) 8px,
+      var(--white) 8px,
+      var(--white) 12px
+    );
+    opacity: 0.85;
   }
 
   .header-inner {
@@ -75,27 +115,59 @@
   .logo {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 1.2rem;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    white-space: nowrap;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: var(--black);
     cursor: pointer;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
   }
 
   .logo-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--black) 0%, var(--black) 50%, var(--white) 50%, var(--white) 100%);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    box-shadow: 0 4px 0 var(--brown);
+    border: 2px solid var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-icon::after {
+    content: '🐾';
+    position: absolute;
+    background: var(--white);
+    width: 100%;
+    height: 100%;
     display: grid;
     place-items: center;
     font-size: 20px;
-    box-shadow: 0 0 20px var(--accent-glow);
-    -webkit-text-fill-color: white;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .logo-text .main {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--black);
+  }
+
+  .logo-text .sub {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--brown);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
   }
 
   .search-wrap {
@@ -106,49 +178,54 @@
 
   .search-box {
     width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px 16px 12px 44px;
+    background: var(--white);
+    border: 2px solid var(--black);
+    border-radius: 999px;
+    padding: 12px 16px 12px 48px;
     color: var(--text);
     font-size: 0.95rem;
-    transition: all 0.3s ease;
+    font-weight: 500;
+    transition: all 0.25s ease;
     outline: none;
+    box-shadow: 3px 3px 0 var(--black);
   }
 
   .search-box:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-glow);
-    background: var(--surface-2);
+    box-shadow: 5px 5px 0 var(--brown);
+    transform: translate(-2px, -2px);
   }
 
   .search-box::placeholder {
     color: var(--text-dim);
+    font-weight: 400;
   }
 
   .search-icon {
     position: absolute;
-    left: 16px;
+    left: 18px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--text-dim);
+    color: var(--black);
     pointer-events: none;
   }
 
   .lang-select {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--white);
+    border: 2px solid var(--black);
     color: var(--text);
     padding: 10px 14px;
-    border-radius: 12px;
+    border-radius: 999px;
     font-size: 0.9rem;
+    font-weight: 600;
     cursor: pointer;
     outline: none;
-    transition: all 0.3s;
+    transition: all 0.2s;
+    box-shadow: 2px 2px 0 var(--black);
   }
 
-  .lang-select:focus {
-    border-color: var(--accent);
+  .lang-select:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--brown);
   }
 
   /* Contenido principal */
@@ -164,28 +241,47 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Hero vacío */
+  /* Hero */
   .hero {
     text-align: center;
     padding: 60px 20px;
+    position: relative;
+  }
+
+  .hero-dog {
+    font-size: 5rem;
+    margin-bottom: 16px;
+    display: inline-block;
+    animation: wiggle 3s ease-in-out infinite;
+    filter: drop-shadow(0 6px 0 var(--brown));
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
   }
 
   .hero h1 {
     font-size: clamp(2rem, 5vw, 3.5rem);
     font-weight: 800;
-    background: linear-gradient(135deg, var(--text), var(--accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 16px;
+    color: var(--black);
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+
+  .hero h1 .highlight {
+    background: linear-gradient(180deg, transparent 60%, var(--brown-light) 60%);
+    padding: 0 6px;
   }
 
   .hero p {
     color: var(--text-dim);
     font-size: 1.1rem;
-    max-width: 500px;
+    max-width: 520px;
     margin: 0 auto 40px;
     line-height: 1.6;
+    font-weight: 500;
   }
 
   .chips {
@@ -196,37 +292,46 @@
   }
 
   .chip {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--white);
+    border: 2px solid var(--black);
     padding: 10px 18px;
-    border-radius: 100px;
+    border-radius: 999px;
     cursor: pointer;
     font-size: 0.9rem;
-    transition: all 0.3s ease;
-    color: var(--text-dim);
+    font-weight: 600;
+    transition: all 0.2s ease;
+    color: var(--black);
+    box-shadow: 2px 2px 0 var(--black);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
 
   .chip:hover {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: white;
-    border-color: transparent;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px var(--accent-glow);
+    background: var(--black);
+    color: var(--white);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--brown);
   }
 
-  /* Resultados de búsqueda */
+  /* Resultados */
   .search-header {
     margin-bottom: 24px;
+    border-left: 6px solid var(--black);
+    padding-left: 16px;
   }
 
   .search-header h2 {
     font-size: 1.5rem;
-    margin-bottom: 6px;
+    font-weight: 800;
+    color: var(--black);
+    margin-bottom: 4px;
   }
 
   .search-header p {
     color: var(--text-dim);
     font-size: 0.9rem;
+    font-weight: 500;
   }
 
   .results-grid {
@@ -235,41 +340,44 @@
   }
 
   .result-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--white);
+    border: 2px solid var(--black);
     border-radius: 16px;
     padding: 20px 24px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.2s ease;
+    box-shadow: 4px 4px 0 var(--black);
     position: relative;
-    overflow: hidden;
   }
 
   .result-card::before {
-    content: '';
+    content: '🐾';
     position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    top: 16px;
+    right: 20px;
+    font-size: 1.2rem;
     opacity: 0;
-    transition: opacity 0.3s;
-    z-index: 0;
+    transition: opacity 0.2s, transform 0.3s;
+    transform: translateX(-10px);
   }
 
   .result-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent);
-    box-shadow: 0 12px 32px rgba(99, 102, 241, 0.2);
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 var(--brown);
+    background: var(--surface-2);
   }
 
-  .result-card > * {
-    position: relative;
-    z-index: 1;
+  .result-card:hover::before {
+    opacity: 1;
+    transform: translateX(0);
   }
 
   .result-card h3 {
     font-size: 1.15rem;
+    font-weight: 700;
     margin-bottom: 8px;
-    color: var(--text);
+    color: var(--black);
+    padding-right: 30px;
   }
 
   .result-card p {
@@ -284,62 +392,91 @@
 
   /* Vista de artículo */
   .article-container {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
+    background: var(--white);
+    border: 2px solid var(--black);
+    border-radius: 24px;
     padding: 40px;
     animation: fadeIn 0.4s ease;
+    box-shadow: 8px 8px 0 var(--black);
+    position: relative;
+  }
+
+  .article-container::before {
+    content: '🐾';
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-size: 2rem;
+    opacity: 0.15;
+    transform: rotate(-15deg);
   }
 
   .back-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--text);
+    background: var(--white);
+    border: 2px solid var(--black);
+    color: var(--black);
     padding: 10px 18px;
-    border-radius: 12px;
+    border-radius: 999px;
     cursor: pointer;
     margin-bottom: 28px;
     font-size: 0.9rem;
-    transition: all 0.3s;
+    font-weight: 600;
+    transition: all 0.2s;
+    box-shadow: 2px 2px 0 var(--black);
   }
 
   .back-btn:hover {
-    border-color: var(--accent);
-    transform: translateX(-3px);
+    background: var(--black);
+    color: var(--white);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--brown);
   }
 
   .article-container h1 {
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
     margin-bottom: 24px;
-    line-height: 1.2;
-    background: linear-gradient(135deg, var(--text), var(--accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    line-height: 1.15;
+    color: var(--black);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    position: relative;
+    padding-bottom: 16px;
+  }
+
+  .article-container h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 5px;
+    background: linear-gradient(90deg, var(--black) 0%, var(--black) 50%, var(--brown) 50%, var(--brown) 100%);
+    border-radius: 3px;
   }
 
   .article-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     margin-bottom: 24px;
   }
 
   .meta-tag {
     background: var(--surface-2);
-    border: 1px solid var(--border);
+    border: 2px solid var(--border);
     padding: 6px 14px;
-    border-radius: 100px;
+    border-radius: 999px;
     font-size: 0.8rem;
     color: var(--text-dim);
+    font-weight: 600;
   }
 
   .article-content {
     line-height: 1.8;
-    color: #d8d8e0;
+    color: var(--text);
     font-size: 1.02rem;
   }
 
@@ -348,30 +485,52 @@
   }
 
   .article-content h2,
-  .article-content h3 {
+  .article-content h3,
+  .article-content h4 {
     margin: 32px 0 16px;
-    color: var(--text);
-    font-weight: 700;
+    color: var(--black);
+    font-weight: 800;
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .article-content h2::before,
+  .article-content h3::before,
+  .article-content h4::before {
+    content: '🐾';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9em;
   }
 
   .article-content h2 { font-size: 1.5rem; }
   .article-content h3 { font-size: 1.2rem; }
+  .article-content h4 { font-size: 1.05rem; }
 
   .article-content a {
-    color: var(--accent);
+    color: var(--brown-dark);
     text-decoration: none;
-    border-bottom: 1px dashed transparent;
-    transition: border-color 0.3s;
+    font-weight: 600;
+    border-bottom: 2px dashed var(--brown-light);
+    transition: all 0.2s;
+    padding: 0 2px;
   }
 
   .article-content a:hover {
-    border-bottom-color: var(--accent);
+    background: var(--brown-light);
+    color: var(--black);
+    border-bottom-color: var(--black);
   }
 
   .article-content img {
     max-width: 100%;
-    border-radius: 12px;
+    border-radius: 16px;
     margin: 16px 0;
+    border: 2px solid var(--black);
+    box-shadow: 4px 4px 0 var(--brown);
+    background: var(--white);
   }
 
   .article-content ul,
@@ -383,21 +542,28 @@
     margin-bottom: 8px;
   }
 
+  .article-content li::marker {
+    color: var(--brown);
+  }
+
   .article-content blockquote {
-    border-left: 3px solid var(--accent);
-    padding-left: 16px;
+    border-left: 4px solid var(--black);
+    padding: 12px 16px;
     color: var(--text-dim);
     margin: 16px 0;
     font-style: italic;
+    background: var(--surface-2);
+    border-radius: 0 12px 12px 0;
   }
 
   .article-content table {
     width: 100%;
     border-collapse: collapse;
     margin: 16px 0;
-    background: var(--surface-2);
+    background: var(--white);
     border-radius: 12px;
     overflow: hidden;
+    border: 2px solid var(--black);
   }
 
   .article-content th,
@@ -408,10 +574,12 @@
   }
 
   .article-content th {
-    background: rgba(99, 102, 241, 0.1);
+    background: var(--black);
+    color: var(--white);
+    font-weight: 700;
   }
 
-  /* Loader */
+  /* Loader - patita animada */
   .loader {
     display: flex;
     justify-content: center;
@@ -422,68 +590,77 @@
   }
 
   .spinner {
-    width: 48px;
-    height: 48px;
-    border: 3px solid var(--border);
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
+    font-size: 3rem;
+    animation: bounceSpin 1.2s ease-in-out infinite;
   }
 
-  @keyframes spin {
-    to { transform: rotate(360deg); }
+  @keyframes bounceSpin {
+    0%, 100% { transform: translateY(0) rotate(-15deg); }
+    50% { transform: translateY(-15px) rotate(15deg); }
   }
 
   .loader p {
     color: var(--text-dim);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 600;
   }
 
   /* Error */
   .error {
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    color: #fca5a5;
+    background: #fff5f0;
+    border: 2px solid #e07a5f;
+    color: #8b3a1f;
     padding: 20px;
-    border-radius: 12px;
+    border-radius: 16px;
     text-align: center;
+    font-weight: 600;
+    box-shadow: 4px 4px 0 #e07a5f;
   }
 
   /* Responsive */
   @media (max-width: 640px) {
     header { padding: 12px 16px; }
     .header-inner { flex-wrap: wrap; gap: 12px; }
-    .logo span { display: none; }
+    .logo-text .sub { display: none; }
     main { padding: 24px 16px 60px; }
-    .article-container { padding: 24px; border-radius: 16px; }
-    .hero { padding: 40px 10px; }
+    .article-container { padding: 24px; border-radius: 16px; box-shadow: 5px 5px 0 var(--black); }
+    .hero { padding: 30px 10px; }
+    .hero-dog { font-size: 3.5rem; }
     .result-card { padding: 16px 18px; }
   }
 
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar { width: 12px; }
   ::-webkit-scrollbar-track { background: var(--bg); }
   ::-webkit-scrollbar-thumb {
-    background: var(--border);
-    border-radius: 5px;
+    background: var(--black);
+    border-radius: 10px;
+    border: 3px solid var(--bg);
   }
-  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--brown); }
 </style>
 </head>
 <body>
 
+<!-- Huellas decorativas -->
+<div class="paw-float">🐾</div>
+<div class="paw-float">🐾</div>
+<div class="paw-float">🐾</div>
+
 <header>
   <div class="header-inner">
     <div class="logo" onclick="resetApp()">
-      <div class="logo-icon">W</div>
-      <span>Wiki Moderna</span>
+      <div class="logo-icon"></div>
+      <div class="logo-text">
+        <span class="main">Colliepedia</span>
+        <span class="sub">Wiki con instinto</span>
+      </div>
     </div>
     <div class="search-wrap">
-      <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
         <circle cx="11" cy="11" r="8"></circle>
         <path d="m21 21-4.35-4.35"></path>
       </svg>
-      <input type="text" class="search-box" id="searchInput" placeholder="Buscar en Wikipedia..." autocomplete="off">
+      <input type="text" class="search-box" id="searchInput" placeholder="Busca como un border collie... 🐾" autocomplete="off">
     </div>
     <select class="lang-select" id="langSelect">
       <option value="es">🇪🇸 ES</option>
@@ -496,37 +673,35 @@
   </div>
 </header>
 
-<main id="app">
-  <!-- Contenido dinámico -->
-</main>
+<main id="app"></main>
 
 <script>
-const API = 'https://{lang}.wikipedia.org/w/api.php';
-const REST_API = 'https://{lang}.wikipedia.org/api/rest_v1';
-
 const app = document.getElementById('app');
 const searchInput = document.getElementById('searchInput');
 const langSelect = document.getElementById('langSelect');
 
 let currentLang = 'es';
 let searchTimeout = null;
-
-// Sugerencias iniciales
-const suggestions = ['Inteligencia artificial', 'Ciencia', 'Historia', 'Arte', 'Filosofía', 'Astronomía', 'Música', 'Tecnología'];
-
-// Estado
 let currentView = 'home';
 
-// Eventos
+const suggestions = [
+  { icon: '🐕', text: 'Border collie' },
+  { icon: '🧠', text: 'Inteligencia artificial' },
+  { icon: '🔬', text: 'Ciencia' },
+  { icon: '📜', text: 'Historia' },
+  { icon: '🎨', text: 'Arte' },
+  { icon: '🌌', text: 'Astronomía' },
+  { icon: '🎵', text: 'Música' },
+  { icon: '🐺', text: 'Lobo' }
+];
+
 searchInput.addEventListener('input', (e) => {
   clearTimeout(searchTimeout);
   const query = e.target.value.trim();
-  
   if (query.length < 2) {
     if (currentView === 'results') resetApp();
     return;
   }
-
   searchTimeout = setTimeout(() => search(query), 400);
 });
 
@@ -544,24 +719,24 @@ langSelect.addEventListener('change', (e) => {
   if (query.length >= 2) search(query);
 });
 
-// Render helpers
 function renderHome() {
   currentView = 'home';
   app.innerHTML = `
     <div class="hero">
-      <h1>Explora el conocimiento</h1>
-      <p>Busca entre millones de artículos de Wikipedia con una experiencia moderna y rápida.</p>
+      <div class="hero-dog">🐕‍🦺</div>
+      <h1>Olfatea el <span class="highlight">conocimiento</span></h1>
+      <p>Millones de artículos de Wikipedia, rastreados con la precisión de un border collie.</p>
       <div class="chips">
-        ${suggestions.map(s => `<button class="chip" onclick="quickSearch('${s}')">${s}</button>`).join('')}
+        ${suggestions.map(s => `<button class="chip" onclick="quickSearch('${s.text}')">${s.icon} ${s.text}</button>`).join('')}
       </div>
     </div>
   `;
 }
 
-function renderLoader(text = 'Buscando...') {
+function renderLoader(text = 'Olfateando...') {
   app.innerHTML = `
     <div class="loader">
-      <div class="spinner"></div>
+      <div class="spinner">🐾</div>
       <p>${text}</p>
     </div>
   `;
@@ -573,15 +748,14 @@ function renderError(msg) {
 
 function renderResults(query, results) {
   currentView = 'results';
-  
   if (!results || results.length === 0) {
     app.innerHTML = `
       <div class="search-header">
-        <h2>Sin resultados para "${escapeHtml(query)}"</h2>
-        <p>Intenta con otra búsqueda o revisa la ortografía.</p>
+        <h2>Sin rastro de "${escapeHtml(query)}" 🐾</h2>
+        <p>Intenta con otra búsqueda o prueba con las sugerencias.</p>
       </div>
       <div class="chips" style="justify-content: flex-start; margin-top: 20px;">
-        ${suggestions.map(s => `<button class="chip" onclick="quickSearch('${s}')">${s}</button>`).join('')}
+        ${suggestions.map(s => `<button class="chip" onclick="quickSearch('${s.text}')">${s.icon} ${s.text}</button>`).join('')}
       </div>
     `;
     return;
@@ -589,8 +763,8 @@ function renderResults(query, results) {
 
   app.innerHTML = `
     <div class="search-header">
-      <h2>Resultados para "${escapeHtml(query)}"</h2>
-      <p>${results.length} artículo${results.length !== 1 ? 's' : ''} encontrado${results.length !== 1 ? 's' : ''}</p>
+      <h2>Rastro encontrado: "${escapeHtml(query)}"</h2>
+      <p>${results.length} artículo${results.length !== 1 ? 's' : ''} rastreado${results.length !== 1 ? 's' : ''} 🐾</p>
     </div>
     <div class="results-grid">
       ${results.map(r => `
@@ -603,18 +777,16 @@ function renderResults(query, results) {
   `;
 }
 
-function renderArticle(title, content, meta) {
+function renderArticle(title, content) {
   currentView = 'article';
   app.innerHTML = `
     <div class="article-container">
-      <button class="back-btn" onclick="goBack()">
-        ← Volver
-      </button>
+      <button class="back-btn" onclick="goBack()">← Volver al rastro</button>
       <h1>${escapeHtml(title)}</h1>
       <div class="article-meta">
         <span class="meta-tag">📖 Artículo de Wikipedia</span>
         <span class="meta-tag">🌐 ${currentLang.toUpperCase()}</span>
-        ${meta?.timestamp ? `<span class="meta-tag">🕐 ${new Date(meta.timestamp).toLocaleDateString('es')}</span>` : ''}
+        <span class="meta-tag">🐾 Colliepedia</span>
       </div>
       <div class="article-content">${content}</div>
     </div>
@@ -622,7 +794,6 @@ function renderArticle(title, content, meta) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Utilidades
 function escapeHtml(text) {
   const div = document.createElement('div');
   div.textContent = text;
@@ -635,22 +806,17 @@ function stripHtml(html) {
   return div.textContent || div.innerText || '';
 }
 
-// Funciones principales
 async function search(query) {
-  renderLoader(`Buscando "${query}"...`);
-  
+  renderLoader(`Olfateando "${query}"...`);
   try {
     const url = `https://${currentLang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&origin=*&srlimit=15`;
     const res = await fetch(url);
     const data = await res.json();
-    
     if (data.error) throw new Error(data.error.info);
-    
     const results = (data.query?.search || []).map(r => ({
       title: r.title,
       snippet: r.snippet
     }));
-    
     renderResults(query, results);
   } catch (err) {
     console.error(err);
@@ -661,30 +827,23 @@ async function search(query) {
 async function loadArticle(title) {
   renderLoader('Cargando artículo...');
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  
   try {
-    const url = `https://${currentLang}.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(title)}&format=json&origin=*&prop=text|displaytitle|revid`;
+    const url = `https://${currentLang}.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(title)}&format=json&origin=*&prop=text|displaytitle`;
     const res = await fetch(url);
     const data = await res.json();
-    
     if (data.error) throw new Error(data.error.info);
-    
+
     const parser = new DOMParser();
     const doc = parser.parseFromString(data.parse.text['*'], 'text/html');
-    
-    // Limpiar elementos innecesarios
+
     doc.querySelectorAll('.mw-editsection, .reference, .navbox, .infobox, .metadata, .ambox, .sistersitebox, .noprint, .mw-empty-elt, style, script, .mw-references-wrap, .reflist, .toc, .mw-jump, .hatnote, .thumbcaption').forEach(el => el.remove());
-    
-    // Convertir imágenes relativas a absolutas
+
     doc.querySelectorAll('img').forEach(img => {
       const src = img.getAttribute('src');
-      if (src && src.startsWith('//')) {
-        img.setAttribute('src', 'https:' + src);
-      }
+      if (src && src.startsWith('//')) img.setAttribute('src', 'https:' + src);
       img.setAttribute('loading', 'lazy');
     });
-    
-    // Arreglar enlaces
+
     doc.querySelectorAll('a').forEach(a => {
       const href = a.getAttribute('href');
       if (href && href.startsWith('/wiki/')) {
@@ -701,20 +860,15 @@ async function loadArticle(title) {
         a.setAttribute('rel', 'noopener');
       }
     });
-    
-    // Limpiar enlaces rojos (páginas no existentes)
+
     doc.querySelectorAll('a.new').forEach(a => {
       a.removeAttribute('href');
       a.style.color = 'var(--text-dim)';
       a.style.pointerEvents = 'none';
     });
-    
+
     const displayTitle = data.parse.displaytitle.replace(/<[^>]+>/g, '');
-    const content = doc.body.innerHTML;
-    
-    renderArticle(displayTitle, content, {
-      timestamp: new Date().toISOString()
-    });
+    renderArticle(displayTitle, doc.body.innerHTML);
   } catch (err) {
     console.error(err);
     renderError('No se pudo cargar el artículo. Intenta de nuevo.');
@@ -734,14 +888,10 @@ function resetApp() {
 
 function goBack() {
   const query = searchInput.value.trim();
-  if (query.length >= 2) {
-    search(query);
-  } else {
-    renderHome();
-  }
+  if (query.length >= 2) search(query);
+  else renderHome();
 }
 
-// Inicializar
 renderHome();
 </script>
 
